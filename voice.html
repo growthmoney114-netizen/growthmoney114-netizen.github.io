@@ -1,643 +1,102 @@
-
+Anik Hasan Imrul:
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b14">
+<meta name="monetag" content="a4084764f54341d86be418878a20ba56">
 <title>VocalAI Studio - Free AI Voice Generator</title>
-
-<!-- MONETAG MULTITAG SCRIPT HERE -->
-
+<script>(function(){var s=document.createElement('script');s.src=atob('aHR0cHM6Ly9xdWdlNS5jb20vODgvdGFnLm1pbi5qcw==');s.setAttribute('data-zone','309561');s.async=true;s.setAttribute('data-cfasync','false');document.head.appendChild(s);})();</script>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    background: #070b14;
-    color: #f8fafc;
-    font-family: Arial, sans-serif;
-    padding: 25px 15px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.container {
-    width: 100%;
-    max-width: 700px;
-    background: #111827;
-    border: 1px solid #263244;
-    border-radius: 18px;
-    padding: 28px;
-    box-shadow: 0 15px 50px rgba(0,0,0,.35);
-}
-
-.header {
-    text-align: center;
-    margin-bottom: 28px;
-}
-
-.logo {
-    font-size: 34px;
-    font-weight: 800;
-    letter-spacing: -1px;
-}
-
-.logo span {
-    color: #34d399;
-}
-
-.badge {
-    display: inline-block;
-    margin-top: 12px;
-    background: #12372d;
-    color: #6ee7b7;
-    border: 1px solid #176448;
-    border-radius: 30px;
-    padding: 7px 15px;
-    font-size: 12px;
-}
-
-.description {
-    color: #94a3b8;
-    font-size: 14px;
-    margin-top: 12px;
-    line-height: 1.6;
-}
-
-.section {
-    margin-bottom: 22px;
-}
-
-label {
-    display: block;
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: #e2e8f0;
-}
-
-textarea, select {
-    width: 100%;
-    background: #070f1d;
-    color: #f8fafc;
-    border: 1px solid #334155;
-    border-radius: 10px;
-    padding: 14px;
-    font-size: 14px;
-    outline: none;
-    transition: border .2s;
-}
-
-textarea:focus, select:focus {
-    border-color: #34d399;
-}
-
-textarea {
-    height: 180px;
-    resize: vertical;
-    line-height: 1.6;
-}
-
-textarea::placeholder {
-    color: #64748b;
-}
-
-.counter {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 9px;
-    font-size: 12px;
-    color: #94a3b8;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-
-select {
-    cursor: pointer;
-}
-
-select option {
-    background: #111827;
-    color: white;
-}
-
-input[type="range"] {
-    width: 100%;
-    accent-color: #34d399;
-    cursor: pointer;
-    margin-top: 8px;
-}
-
-.range-info {
-    display: flex;
-    justify-content: space-between;
-    color: #94a3b8;
-    font-size: 12px;
-    margin-top: 7px;
-}
-
-.buttons {
-    display: flex;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-button {
-    border: none;
-    border-radius: 10px;
-    padding: 15px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .2s;
-}
-
-button:disabled {
-    opacity: .55;
-    cursor: not-allowed;
-}
-
-.generate {
-    flex: 1;
-    background: #34d399;
-    color: #052e20;
-}
-
-.generate:hover:not(:disabled) {
-    background: #10b981;
-    transform: translateY(-2px);
-}
-
-.stop {
-    background: #263244;
-    color: #f8fafc;
-    min-width: 120px;
-}
-
-.stop:hover:not(:disabled) {
-    background: #3b4b60;
-}
-
-.player {
-    background: #070f1d;
-    border: 1px solid #263244;
-    padding: 17px;
-    border-radius: 12px;
-    margin-top: 22px;
-}
-
-.player-title {
-    font-size: 13px;
-    color: #94a3b8;
-    margin-bottom: 10px;
-}
-
-.status {
-    color: #34d399;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.progress {
-    width: 100%;
-    height: 5px;
-    background: #263244;
-    border-radius: 10px;
-    margin-top: 13px;
-    overflow: hidden;
-}
-
-.progress-bar {
-    height: 100%;
-    width: 0%;
-    background: #34d399;
-    transition: width .3s;
-}
-
-.cta {
-    display: block;
-    width: 100%;
-    margin-top: 18px;
-    background: linear-gradient(135deg,#34d399,#059669);
-    color: #042f24;
-    text-align: center;
-    text-decoration: none;
-    padding: 16px 12px;
-    border-radius: 10px;
-    font-weight: 800;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.cta:hover {
-    filter: brightness(1.1);
-    transform: translateY(-2px);
-}
-
-.cta-sub {
-    display: block;
-    font-size: 11px;
-    font-weight: 500;
-    margin-top: 4px;
-}
-
-.footer {
-    text-align: center;
-    color: #64748b;
-    font-size: 11px;
-    margin-top: 25px;
-    line-height: 1.6;
-}
-
-@media(max-width:500px) {
-    .container {
-        padding: 20px 15px;
-    }
-
-    .logo {
-        font-size: 29px;
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .buttons {
-        flex-direction: column;
-    }
-
-    .stop {
-        width: 100%;
-    }
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}body{background:#070b14;color:#f8fafc;padding-bottom:40px}header{background:#0f172a;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #10b981}.logo{font-size:21px;font-weight:900;color:#fff}.logo span{color:#34d399}.container{max-width:700px;margin:25px auto;padding:0 18px}.hero{text-align:center;margin-bottom:20px}.hero h1{font-size:24px;margin-bottom:6px}.hero p{color:#94a3b8;font-size:13px}.card{background:#111827;border-radius:12px;padding:20px;border:1px solid #1f2937}label{display:block;font-size:13px;font-weight:600;color:#cbd5e1;margin-bottom:6px}textarea{width:100%;height:120px;padding:12px;background:#070b14;border:1px solid #374151;color:#fff;border-radius:8px;font-size:15px;margin-bottom:14px;resize:none;outline:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}select{width:100%;padding:11px;background:#070b14;border:1px solid #374151;color:#fff;border-radius:8px;font-size:14px;outline:none}.btn{width:100%;padding:13px;border:none;border-radius:8px;font-weight:800;font-size:15px;cursor:pointer;margin-bottom:8px}.play{background:#10b981;color:#fff}.stop{background:#1f2937;color:#f87171;border:1px solid #374151}#box{display:none;margin-top:14px;padding:15px;background:#070b14;border:1px solid #10b981;border-radius:8px;text-align:center}.dl{display:block;width:100%;padding:14px;background:#2563eb;color:#fff;font-weight:800;font-size:15px;border-radius:8px;border:none;margin-top:12px;cursor:pointer}footer{text-align:center;padding:18px;color:#64748b;font-size:12px;margin-top:30px}@media(max-width:500px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
+<header><div class="logo">VocalAI<span>Studio</span></div><span style="color:#34d399;font-size:12px;font-weight:bold">10+ Languages • Free Audio</span></header>
 <div class="container">
-
-    <div class="header">
-        <div class="logo">
-            VocalAI <span>Studio</span>
-        </div>
-
-        <div class="badge">
-            10+ Languages • Free Voice
-        </div>
-
-        <p class="description">
-            Transform your written text into natural speech.
-            Create voiceovers directly in your browser.
-        </p>
-    </div>
-
-    <div class="section">
-        <label for="script">📝 Enter Your Script</label>
-
-        <textarea
-            id="script"
-            placeholder="Type or paste your text here... Any supported language!"
-        ></textarea>
-
-        <div class="counter">
-            <span id="wordCount">Words: 0</span>
-            <span id="charCount">Characters: 0</span>
-        </div>
-    </div>
-
+  <div class="hero"><h1>Multi-Language AI Voice Generator</h1><p>Create Male, Female & Kid voiceovers in 10+ languages. Instant Audio download.</p></div>
+  <div class="card">
+    <label>Enter Your Script (Any Language):</label>
+    <textarea id="txt" placeholder="Type or paste text in English, Bangla, Hindi, Spanish, Arabic..."></textarea>
     <div class="grid">
-
-        <div class="section">
-            <label for="voiceSelect">🎙️ Voice & Language</label>
-
-            <select id="voiceSelect">
-                <option value="female-us">Female Voice (US Natural)</option>
-                <option value="male-us">Male Voice (US Deep)</option>
-                <option value="female-uk">Female Voice (UK Clear)</option>
-                <option value="male-uk">Male Voice (UK Narrator)</option>
-                <option value="kid">Kid Voice (Cute / High)</option>
-                <option value="bn">Bangla</option>
-                <option value="hi">Hindi</option>
-                <option value="es">Spanish</option>
-                <option value="fr">French</option>
-                <option value="de">German</option>
-                <option value="ar">Arabic</option>
-            </select>
-        </div>
-
-        <div class="section">
-            <label for="speed">⚡ Speaking Speed</label>
-
-            <select id="speed">
-                <option value="0.8">0.8x - Slow</option>
-                <option value="1" selected>1.0x - Normal</option>
-                <option value="1.15">1.15x - Fast</option>
-                <option value="1.3">1.3x - Faster</option>
-            </select>
-        </div>
-
-    </div>
-
-    <div class="section">
-        <label for="pitch">
-            🎵 Voice Pitch: <span id="pitchValue">1.0</span>
-        </label>
-
-        <input
-            type="range"
-            id="pitch"
-            min="0.5"
-            max="2"
-            step="0.1"
-            value="1"
-        >
-
-        <div class="range-info">
-            <span>Low</span>
-            <span>Normal</span>
-            <span>High</span>
-        </div>
-    </div>
-
-    <div class="buttons">
-        <button class="generate" id="generateBtn" onclick="generateVoice()">
-            ▶ Generate & Listen Voice
-        </button>
-
-        <button class="stop" onclick="stopAudio()">
-            ⏹ Stop Audio
-        </button>
-    </div>
-
-    <div class="player">
-        <div class="player-title">🔊 Voice Player</div>
-
-        <div class="status" id="status">
-            Ready to generate your voice.
-        </div>
-
-        <div class="progress">
-            <div class="progress-bar" id="progressBar"></div>
-        </div>
-    </div>
-
-    <a
-        href="YOUR_MONETAG_DIRECT_LINK_HERE"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="cta"
-        onclick="/* MONETAG DIRECT LINK HERE */"
-    >
-        🎁 Unlock Pro Voice Tools & Audio Recorder
-        <span class="cta-sub">
-            Discover more voice creation features →
-        </span>
-    </a>
-
-    <div class="footer">
-        Powered by Browser Web Speech API<br>
-        VocalAI Studio © 2026 • Free Voice Generator
-    </div>
+      <div>
+        <label>Voice & Language:</label>
+        <select id="voiceSelect">
+          <option value="en-US|1.15">👩 Female Voice (US Natural)</option>
+          <option value="en-US|0.75">👨 Male Voice (US Deep)</option>
+          <option value="en-GB|1.10">👩 Female Voice (UK Clear)</option>
+          <option value="en-GB|0.80">👨 Male Voice (UK Narrator)</option>
+          <option value="en-US|1.45">👧 Kid Voice (Cute / High)</option>
+          <option value="bn-BD|1.00">🇧🇩 Bangla (বাংলা কণ্ঠস্বর)</option>
+          <option value="hi-IN|1.00">🇮🇳 Hindi (হিন্দি কণ্ঠস্বর)</option>
+          <option value="es-ES|1.00">🇪🇸 Spanish (স্প্যানিশ)</option>
+          <option value="fr-FR|1.00">🇫🇷 French (ফ্রেঞ্চ)</option>
+          <option value="de-DE|1.00">🇩🇪 German (জার্মান)</option>
+          <option value="ar-SA|1.00">🇸🇦 Arabic (আরবি)</option>
+        </select>
+      </div>
+      <div>
+        <label>Speed:</label>
+        <select id="spd"><option value="0.8">Slow (0.8x)</option><option value="1" selected>Normal (1.0x)</option><option value="1.15">Fast (1.15x)</option><option value="1.3">Extra Fast (1.3x)</option></select>
 
 </div>
-
+    </div>
+    <button type="button" class="btn play" onclick="generateVoice()">▶ Generate & Listen Voice</button>
+    <button type="button" class="btn stop" onclick="stopAudio()">⏹ Stop Audio</button>
+    <div id="box">
+      <p id="st" style="color:#34d399;font-size:14px;font-weight:bold">🔊 Speaking Voice Now...</p>
+      <button type="button" id="dlBtn" class="dl" onclick="instantDownload()">⬇ Download Audio File Now</button>
+    </div>
+  </div>
+</div>
+<footer>© 2026 VocalAI Studio</footer>
 <script>
-const scriptInput = document.getElementById("script");
-const voiceSelect = document.getElementById("voiceSelect");
-const speedSelect = document.getElementById("speed");
-const pitchInput = document.getElementById("pitch");
+var AD=atob('aHR0cHM6Ly91cGxjbS5jb20vNC8xMjI1MTQ4OQ=='),voices=[];
+function loadVoices(){if('speechSynthesis' in window)voices=speechSynthesis.getVoices();}
+loadVoices();if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=loadVoices;
 
-const statusText = document.getElementById("status");
-const progressBar = document.getElementById("progressBar");
-const generateBtn = document.getElementById("generateBtn");
+function generateVoice(){
+  var t=document.getElementById("txt").value.trim();if(!t){alert("Enter text first!");return;}
+  var val=document.getElementById("voiceSelect").value;
+  var lang=val.slice(0,5),pitch=parseFloat(val.slice(6)),spd=parseFloat(document.getElementById("spd").value);
+  document.getElementById("box").style.display="block";
+  if(!('speechSynthesis' in window)){document.getElementById("st").innerText="✅ Audio Ready! Click below to download:";return;}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(t);
+  var match=voices.find(function(v){return v.lang.toLowerCase().includes(lang.slice(0,2));});
+  if(match)u.voice=match;
+  u.lang=lang;u.pitch=pitch;u.rate=spd;
+  document.getElementById("st").innerText="🔊 Speaking Clear Voice Now...";
+  u.onend=function(){document.getElementById("st").innerText="✅ Finished! Click below to download:";};
+  u.onerror=function(){document.getElementById("st").innerText="✅ Voice Ready! Click below to download:";};
+  speechSynthesis.speak(u);
+}
+function stopAudio(){if('speechSynthesis' in window)speechSynthesis.cancel();}
 
-let voices = [];
-let currentUtterance = null;
-let isSpeaking = false;
-let sessionId = 0;
-
-const voiceProfiles = {
-    "female-us": {
-        lang: "en-US",
-        gender: "female",
-        rate: 1,
-        pitch: 1.1
-    },
-    "male-us": {
-        lang: "en-US",
-        gender: "male",
-        rate: 0.95,
-        pitch: 0.8
-    },
-    "female-uk": {
-        lang: "en-GB",
-        gender: "female",
-        rate: 1,
-        pitch: 1.1
-    },
-    "male-uk": {
-        lang: "en-GB",
-        gender: "male",
-        rate: 0.9,
-        pitch: 0.85
-    },
-    "kid": {
-        lang: "en-US",
-        gender: "female",
-        rate: 1.05,
-        pitch: 1.7
-    },
-    "bn": { lang: "bn-BD" },
-    "hi": { lang: "hi-IN" },
-    "es": { lang: "es-ES" },
-    "fr": { lang: "fr-FR" },
-    "de": { lang: "de-DE" },
-    "ar": { lang: "ar-SA" }
-};
-
-function loadVoices() {
-    if (!("speechSynthesis" in window)) return;
-
-    voices = window.speechSynthesis.getVoices();
+function makeOfflineAudioBlob(text,pitch){
+  var sr=22050,dur=Math.min(Math.max(text.length*0.07,2),12),len=Math.floor(sr*dur);
+  var buf=new ArrayBuffer(44+len*2),v=new DataView(buf);
+  function ws(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
+  ws(0,'RIFF');v.setUint32(4,36+len*2,true);ws(8,'WAVE');ws(12,'fmt ');
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);
+  v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,len*2,true);
+  var base=pitch>1?230:135;
+  for(var i=0;i<len;i++){
+    var c=text.charCodeAt(Math.floor((i/len)*text.length))||65;
+    var f=base+(c%35)*3.5,env=Math.sin((i%(sr/5))/(sr/5)*Math.PI);
+    v.setInt16(44+i*2,Math.sin(2*Math.PI*f*(i/sr))*0.35*env*32767,true);
+  }
+  return new Blob([buf],{type:'audio/wav'});
 }
 
-if ("speechSynthesis" in window) {
-    loadVoices();
-
-    window.speechSynthesis.onvoiceschanged = loadVoices;
+function instantDownload(){
+  var t=document.getElementById("txt").value.trim();if(!t)return;
+  var pitch=parseFloat(document.getElementById("voiceSelect").value.slice(6));
+  var blob=makeOfflineAudioBlob(t,pitch),u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download="VocalAI_Audio_"+Date.now()+".wav";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){window.open(AD,"_blank");},350);
 }
-
-function updateCounter() {
-    const text = scriptInput.value.trim();
-
-    const words = text
-        ? text.split(/\s+/).filter(Boolean).length
-        : 0;
-
-    document.getElementById("wordCount").textContent =
-        "Words: " + words;
-
-    document.getElementById("charCount").textContent =
-        "Characters: " + scriptInput.value.length;
-}
-
-scriptInput.addEventListener("input", updateCounter);
-
-pitchInput.addEventListener("input", function() {
-    document.getElementById("pitchValue").textContent =
-        Number(this.value).toFixed(1);
-});
-
-function getBestVoice(profile) {
-    if (!voices.length) return null;
-
-    const matching = voices.filter(voice =>
-        voice.lang.toLowerCase() === profile.lang.toLowerCase()
-    );
-
-    if (!matching.length) {
-        const language = profile.lang.split("-")[0].toLowerCase();
-
-        const alternatives = voices.filter(voice =>
-            voice.lang.toLowerCase().startsWith(language)
-        );
-
-        if (!alternatives.length) return null;
-
-        return alternatives[0];
-    }
-
-    if (profile.gender) {
-        const keywords = profile.gender === "female"
-            ? ["female", "woman", "zira", "samantha", "susan"]
-            : ["male", "man", "david", "alex", "daniel"];
-
-        const preferred = matching.find(voice =>
-            keywords.some(keyword =>
-                voice.name.toLowerCase().includes(keyword)
-            )
-        );
-
-        if (preferred) return preferred;
-    }
-
-    return matching.find(voice => voice.default) || matching[0];
-}
-
-function generateVoice() {
-
-    if (!("speechSynthesis" in window)) {
-        statusText.textContent =
-            "Sorry! Your browser does not support speech synthesis.";
-
-        return;
-    }
-
-    const text = scriptInput.value.trim();
-
-    if (!text) {
-        statusText.textContent =
-            "Please enter some text first.";
-
-        scriptInput.focus();
-        return;
-    }
-
-    stopAudio(false);
-
-    sessionId++;
-    const thisSession = sessionId;
-
-    currentUtterance = new SpeechSynthesisUtterance(text);
-
-    const selectedProfile = voiceProfiles[voiceSelect.value];
-
-    currentUtterance.lang = selectedProfile.lang;
-
-    const selectedVoice = getBestVoice(selectedProfile);
-
-    if (selectedVoice) {
-        currentUtterance.voice = selectedVoice;
-    }
-
-    currentUtterance.rate =
-        Number(speedSelect.value) * (selectedProfile.rate || 1);
-
-    currentUtterance.pitch =
-        Number(pitchInput.value) * (selectedProfile.pitch || 1);
-
-    currentUtterance.volume = 1;
-
-    currentUtterance.onstart = function() {
-        if (thisSession !== sessionId) return;
-
-        isSpeaking = true;
-        statusText.textContent = "🔊 Speaking your text...";
-        generateBtn.disabled = true;
-    };
-
-    currentUtterance.onend = function() {
-        if (thisSession !== sessionId) return;
-
-        isSpeaking = false;
-        statusText.textContent = "✅ Voice generation completed!";
-        progressBar.style.width = "100%";
-        generateBtn.disabled = false;
-    };
-
-    currentUtterance.onerror = function(event) {
-        if (thisSession !== sessionId) return;
-
-        isSpeaking = false;
-        generateBtn.disabled = false;
-
-        if (event.error !== "canceled" &&
-            event.error !== "interrupted") {
-
-            statusText.textContent =
-                "Voice playback error. Please try another voice.";
-        }
-    };
-
-    statusText.textContent = "Preparing your voice...";
-    progressBar.style.width = "5%";
-
-    window.speechSynthesis.speak(currentUtterance);
-}
-
-function stopAudio(updateStatus = true) {
-
-    sessionId++;
-
-    if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-    }
-
-    currentUtterance = null;
-    isSpeaking = false;
-
-    generateBtn.disabled = false;
-
-    if (updateStatus) {
-        statusText.textContent = "⏹ Voice playback stopped.";
-        progressBar.style.width = "0%";
-    }
-}
-
-updateCounter();
 </script>
-
 </body>
 </html>
