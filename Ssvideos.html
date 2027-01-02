@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamSpace - Media Platform</title>
+<style>
+:root {
+ --bg:#f6f7fb;
+ --card:#fff;
+ --text:#171923;
+ --muted:#777;
+ --accent:#6558e8;
+ --line:#e4e6ed;
+}
+[data-theme="dark"] {
+ --bg:#10131a;
+ --card:#191e28;
+ --text:#f3f5fb;
+ --muted:#a7afbf;
+ --line:#303746;
+}
+* {box-sizing:border-box}
+body {
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+header {
+ height:70px;
+ display:flex;
+ align-items:center;
+ gap:15px;
+ padding:0 20px;
+ background:var(--card);
+ border-bottom:1px solid var(--line);
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.logo {font-size:20px;font-weight:bold;white-space:nowrap}
+.search {flex:1;display:flex;max-width:600px;margin:auto}
+.search input {
+ width:100%;
+ padding:11px;
+ border:1px solid var(--line);
+ border-radius:25px;
+ background:var(--bg);
+ color:var(--text);
+}
+.menu {position:relative}
+.menu button {
+ border:0;background:transparent;
+ color:var(--text);font-size:25px;
+}
+.dropdown {
+ display:none;
+ position:absolute;right:0;top:35px;
+ width:170px;background:var(--card);
+ border:1px solid var(--line);
+ border-radius:10px;padding:8px;
+}
+.dropdown.show {display:block}
+.dropdown button {
+ width:100%;padding:10px;
+ text-align:left;font-size:14px;
+}
+main {max-width:1400px;margin:auto;padding:25px}
+.tabs {
+ display:flex;gap:10px;
+ border-bottom:1px solid var(--line);
+ margin:20px 0;
+}
+.tab {
+ padding:12px 18px;
+ border:0;background:transparent;
+ color:var(--muted);
+ font-weight:bold;
+}
+.tab.active {
+ color:var(--accent);
+ border-bottom:3px solid var(--accent);
+}
+.grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+ gap:20px;
+}
+.tile {cursor:pointer;min-width:0}
+.thumb {
+ aspect-ratio:16/9;
+ overflow:hidden;
+ border-radius:12px;
+ background:#222;
+}
+.tile.short .thumb {aspect-ratio:9/12}
+.tile.photo .thumb {aspect-ratio:1}
+.thumb img {
+ width:100%;height:100%;
+ object-fit:cover;
+}
+.tile h3 {font-size:15px}
+.tile p {color:var(--muted);font-size:12px}
+.viewer {
+ display:none;
+ background:var(--card);
+ padding:15px;
+ border-radius:14px;
+ margin-bottom:25px;
+ border:1px solid var(--line);
+}
+.viewer.show {display:block}
+.viewer-head {
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.media {
+ background:#080808;
+ display:grid;
+ place-items:center;
+ border-radius:10px;
+ overflow:hidden;
+ min-height:180px;
+}
+.media video,.media img,.media iframe {
+ width:100%;max-height:70vh;
+ object-fit:contain;border:0;
+}
+.media iframe {height:500px}
+.btn {
+ padding:10px 15px;
+ background:var(--accent);
+ color:white;
+ border:0;border-radius:8px;
+ font-weight:bold;
+}
+.close {
+ background:var(--bg);
+ color:var(--text);
+ border:1px solid var(--line);
+ padding:8px 12px;
+ border-radius:8px;
+}
+.banner {
+ margin-top:15px;
+ background:var(--bg);
+ border:1px dashed var(--line);
+ border-radius:8px;
+ min-height:90px;
+ overflow:hidden;
+}
+.banner-label {
+ font-size:10px;
+ color:var(--muted);
+ padding:5px;
+}
+.banner iframe {
+ width:100%;height:120px;border:0;
+}
+.admin {
+ display:none;
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:20px;margin-bottom:25px;
+}
+.admin.show {display:block}
+.form-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.field {display:flex;flex-direction:column;gap:6px}
+.field.full {grid-column:1/-1}
+.field label {font-size:12px;color:var(--muted)}
+.field input,.field select,.field textarea {
+ width:100%;
+ padding:11px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:var(--bg);
+ color:var(--text);
+}
+textarea {min-height:100px}
+.admin-row {
+ display:flex;justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ border-top:1px solid var(--line);
+ padding:12px 0;
+}
+.modal-bg {
+ display:none;
+ position:fixed;inset:0;
+ background:#0009;
+ z-index:20;
+ align-items:center;justify-content:center;
+ padding:15px;
+}
+.modal-bg.show {display:flex}
+.modal {
+ width:100%;max-width:400px;
+ padding:22px;background:var(--card);
+ border-radius:14px;
+}
+.modal input {
+ width:100%;padding:12px;
+ margin:7px 0 12px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:var(--bg);color:var(--text);
+}
+.notice {
+ padding:12px;
+ background:var(--bg);
+ border-radius:8px;
+ color:var(--muted);
+ font-size:12px;
+ margin:15px 0;
+}
+@media(max-width:600px) {
+ header {padding:0 10px;gap:8px}
+ .logo {font-size:15px}
+ main {padding:15px}
+ .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .form-grid {grid-template-columns:1fr}
+ .field.full {grid-column:auto}
+ .media iframe {height:300px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">▶ StreamSpace</div>
+ <form class="search" id="searchForm">
+  <input id="search" placeholder="Search content...">
+ </form>
+ <div class="menu">
+  <button id="menuBtn">⋮</button>
+  <div class="dropdown" id="dropdown">
+   <button id="themeBtn">Toggle Theme</button>
+   <button id="loginOpen">User / Login</button>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<h2>Discover Something Good</h2>
+<p style="color:var(--muted)">Videos, Shorts & Photos</p>
+
+<section class="viewer" id="viewer">
+ <div class="viewer-head">
+  <h3 id="viewerTitle"></h3>
+  <button class="close" id="closeViewer">✕ Close</button>
+ </div>
+ <div class="media" id="media"></div>
+ <div id="sponsorArea" style="margin-top:12px"></div>
+ <div class="banner">
+  <div class="banner-label">ADVERTISEMENT</div>
+  <div id="bannerContent"></div>
+ </div>
+</section>
+
+<section class="admin" id="admin">
+ <h2>Admin Dashboard</h2>
+ <button class="btn" id="logout">Logout</button>
+
+ <div class="notice">
+  Demo editor only. Client-side credentials are not secure.
+  LocalStorage data is only stored in this browser.
+  Banner HTML is sandboxed.
+ </div>
+
+ <form id="publishForm">
+  <input type="hidden" id="editId">
+
+  <div class="form-grid">
+   <div class="field">
+    <label>Category</label>
+    <select id="category">
+     <option value="video">Videos</option>
+     <option value="short">Short Videos</option>
+     <option value="photo">Photos</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>Title</label>
+    <input id="title" required>
+   </div>
+
+   <div class="field">
+    <label>Thumbnail URL</label>
+    <input id="thumb" type="url">
+   </div>
+
+   <div class="field">
+    <label>Media URL</label>
+    <input id="mediaUrl" type="url" required>
+   </div>
+
+   <div class="field full">
+    <label>Direct Link URL</label>
+    <input id="directUrl" type="url">
+   </div>
+
+   <div class="field full">
+    <label>Banner Ad HTML Code</label>
+    <textarea id="bannerCode"></textarea>
+   </div>
+  </div>
+
+  <br>
+  <button class="btn" type="submit" id="publishBtn">Publish</button>
+  <button class="close" type="button" id="cancelEdit" hidden>Cancel</button>
+ </form>
+
+ <h3>Manage Content</h3>
+ <div id="adminItems"></div>
+</section>
+
+<nav class="tabs">
+ <button class="tab active" data-tab="video">Videos</button>
+ <button class="tab" data-tab="short">Short Videos</button>
+ <button class="tab" data-tab="photo">Photos</button>
+</nav>
+
+<div class="grid" id="grid"></div>
+</main>
+
+<div class="modal-bg" id="loginModal">
+ <div class="modal">
+  <h2>Admin Login</h2>
+  <form id="loginForm">
+   <label>Username</label>
+   <input id="username" required>
+   <label>Password</label>
+   <input id="password" type="password" required>
+   <p id="error" style="color:red"></p>
+   <button class="btn">Login</button>
+   <button class="close" type="button" id="cancelLogin">Cancel</button>
+  </form>
+ </div>
+</div>
+
+<script>
+(() => {
+"use strict";
+
+/* DEMO CREDENTIALS:
+   Replace these placeholders for local testing.
+   Never use client-side credentials for real security.
+*/
+const ADMIN_USER = "CHANGE_ME_USERNAME";
+const ADMIN_PASS = "CHANGE_ME_PASSWORD";
+
+const KEY = "streamspace_media_v1";
+
+const demos = [
+ {
+  id:"1",category:"video",
+  title:"Peaceful Morning",
+  thumb:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900",
+  media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+ },
+ {
+  id:"2",category:"video",
+  title:"Beautiful Nature",
+  thumb:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=900",
+  media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+ },
+ {
+  id:"3",category:"short",
+  title:"Golden Hour",
+  thumb:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700",
+  media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+ },
+ {
+  id:"4",category:"short",
+  title:"Beautiful Landscape",
+  thumb:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700",
+  media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+ },
+ {
+  id:"5",category:"photo",
+  title:"Mountain View",
+  thumb:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=900",
+  media:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600"
+ },
+ {
+  id:"6",category:"photo",
+  title:"Architecture",
+  thumb:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=900",
+  media:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1600"
+ }
+];
+
+let items = load();
+let tab = "video";
+let active = null;
+let logged = false;
+
+const $ = id => document.getElementById(id);
+
+function load() {
+ try {
+  const data = JSON.parse(localStorage.getItem(KEY));
+  return Array.isArray(data) ? data : demos.slice();
+ } catch {
+  return demos.slice();
+ }
+}
+
+function save() {
+ try {
+  localStorage.setItem(KEY,JSON.stringify(items));
+ } catch {
+  alert("Browser storage unavailable.");
+ }
+}
+
+function safeUrl(value) {
+ try {
+  const u = new URL(value,location.href);
+  return ["https:","http:"].includes(u.protocol) ? u.href : "";
+ } catch {
+  return "";
+ }
+}
+
+function esc(value) {
+ return String(value || "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function render() {
+ const q = $("search").value.toLowerCase().trim();
+
+ const list = items.filter(x =>
+  x.category === tab &&
+  x.title.toLowerCase().includes(q)
+ );
+
+ $("grid").innerHTML = list.map(x => `
+  <article class="tile ${x.category}" data-id="${esc(x.id)}">
+   <div class="thumb">
+    <img loading="lazy"
+     src="${esc(safeUrl(x.thumb)||safeUrl(x.media))}"
+     alt="">
+   </div>
+   <h3>${esc(x.title)}</h3>
+   <p>StreamSpace</p>
+  </article>
+ `).join("") || "<p>No content found.</p>";
+
+ document.querySelectorAll(".tab").forEach(b =>
+  b.classList.toggle("active",b.dataset.tab===tab)
+ );
+
+ renderAdmin();
+}
+
+function openItem(item) {
+ active = item;
+ $("viewerTitle").textContent = item.title;
+
+ const stage = $("media");
+ stage.replaceChildren();
+
+ const url = safeUrl(item.media);
+
+ if(item.category==="photo") {
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = item.title;
+  stage.append(img);
+ } else if(/\.(mp4|webm|ogg)(\?|#|$)/i.test(url)) {
+  const video = document.createElement("video");
+  video.src = url;
+  video.controls = true;
+  video.autoplay = true;
+  video.playsInline = true;
+  stage.append(video);
+  video.play().catch(()=>{});
+ } else {
+  const frame = document.createElement("iframe");
+  frame.src = url;
+  frame.allow = "autoplay; fullscreen";
+  frame.allowFullscreen = true;
+  stage.append(frame);
+ }
+
+ $("sponsorArea").replaceChildren();
+
+ if(safeUrl(item.direct)) {
+  const a = document.createElement("a");
+  a.href = safeUrl(item.direct);
+  a.target = "_blank";
+  a.rel = "noopener noreferrer sponsored";
+  a.className = "btn";
+  a.textContent = "Visit Sponsor";
+  $("sponsorArea").append(a);
+ }
+
+ $("bannerContent").replaceChildren();
+
+ if(item.banner) {
+  const frame = document.createElement("iframe");
+  frame.title = "Advertisement";
+  frame.setAttribute("sandbox","allow-scripts allow-forms");
+  frame.srcdoc =
+   '<!doctype html><meta charset="utf-8">' +
+   '<style>body{margin:0;font:14px Arial}</style>' +
+   item.banner;
+  $("bannerContent").append(frame);
+ } else {
+  $("bannerContent").textContent =
+   "Your banner ad can appear here";
+  $("bannerContent").style.padding = "25px";
+ }
+
+ $("viewer").classList.add("show");
+ $("viewer").scrollIntoView({behavior:"smooth"});
+}
+
+function closeViewer() {
+ const video = $("media").querySelector("video");
+ if(video) {
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+ }
+ $("media").replaceChildren();
+ $("viewer").classList.remove("show");
+ active = null;
+}
+
+function renderAdmin() {
+ $("adminItems").innerHTML = items.map(x=>`
+  <div class="admin-row">
+   <span>${esc(x.title)}</span>
+   <span>
+    <button class="close" data-edit="${esc(x.id)}">Edit</button>
+    <button class="close" data-delete="${esc(x.id)}">Delete</button>
+   </span>
+  </div>
+ `).join("");
+}
+
+function resetForm() {
+ $("publishForm").reset();
+ $("editId").value = "";
+ $("publishBtn").textContent = "Publish";
+ $("cancelEdit").hidden = true;
+}
+
+$("grid").addEventListener("click",e=>{
+ const tile = e.target.closest(".tile");
+ if(tile) {
+  const item = items.find(x=>x.id===tile.dataset.id);
+  if(item) openItem(item);
+ }
+});
+
+document.querySelectorAll(".tab").forEach(b=>{
+ b.addEventListener("click",()=>{
+  tab = b.dataset.tab;
+  render();
+ });
+});
+
+$("searchForm").addEventListener("submit",e=>e.preventDefault());
+$("search").addEventListener("input",render);
+
+$("closeViewer").addEventListener("click",closeViewer);
+
+$("menuBtn").addEventListener("click",()=>{
+ $("dropdown").classList.toggle("show");
+});
+
+$("themeBtn").addEventListener("click",()=>{
+ const theme = document.documentElement.dataset.theme==="dark"
+  ? "light":"dark";
+ document.documentElement.dataset.theme = theme;
+ localStorage.setItem("streamspace_theme",theme);
+});
+
+$("loginOpen").addEventListener("click",()=>{
+ $("loginModal").classList.add("show");
+});
+
+$("cancelLogin").addEventListener("click",()=>{
+ $("loginModal").classList.remove("show");
+});
+
+$("loginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ if($("username").value===ADMIN_USER &&
+    $("password").value===ADMIN_PASS) {
+  logged = true;
+  $("loginModal").classList.remove("show");
+  $("admin").classList.add("show");
+  $("error").textContent = "";
+  renderAdmin();
+ } else {
+  $("error").textContent = "Incorrect login details.";
+ }
+});
+
+$("logout").addEventListener("click",()=>{
+ logged = false;
+ $("admin").classList.remove("show");
+ resetForm();
+});
+
+$("publishForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!logged) return;
+
+ const title = $("title").value.trim();
+ const media = safeUrl($("mediaUrl").value);
+
+ if(!title || !media) {
+  alert("Enter a valid title and media URL.");
+  return;
+ }
+
+ const id = $("editId").value ||
+  "post_"+Date.now().toString(36);
+
+ const item = {
+  id,
+  category:$("category").value,
+  title,
+  thumb:safeUrl($("thumb").value)||media,
+  media,
+  direct:safeUrl($("directUrl").value),
+  banner:$("bannerCode").value
+ };
+
+ const index = items.findIndex(x=>x.id===id);
+
+ if(index>=0) items[index] = item;
+ else items.unshift(item);
+
+ save();
+ tab = item.category;
+ resetForm();
+ render();
+ alert("Content published successfully!");
+});
+
+$("cancelEdit").addEventListener("click",resetForm);
+
+$("adminItems").addEventListener("click",e=>{
+ if(!logged) return;
+
+ const edit = e.target.dataset.edit;
+ const del = e.target.dataset.delete;
+
+ if(edit) {
+  const x = items.find(i=>i.id===edit);
+  if(!x) return;
+
+  $("editId").value = x.id;
+  $("category").value = x.category;
+  $("title").value = x.title;
+  $("thumb").value = x.thumb;
+  $("mediaUrl").value = x.media;
+  $("directUrl").value = x.direct||"";
+  $("bannerCode").value = x.banner||"";
+
+  $("publishBtn").textContent = "Save Changes";
+  $("cancelEdit").hidden = false;
+ }
+
+ if(del && confirm("Delete this content?")) {
+  items = items.filter(x=>x.id!==del);
+  save();
+  if(active && active.id===del) closeViewer();
+  render();
+ }
+});
+
+const savedTheme = localStorage.getItem("streamspace_theme");
+if(savedTheme) document.documentElement.dataset.theme=savedTheme;
+
+render();
+
+})();
+</script>
+</body>
+</html>
