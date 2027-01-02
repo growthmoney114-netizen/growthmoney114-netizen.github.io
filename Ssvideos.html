@@ -3,220 +3,158 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10131a">
-<title>StreamSpace Media</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>StreamSpace - Watch & Explore</title>
 
 <style>
 :root{
- --bg:#f5f6fa;
- --card:#fff;
- --text:#171923;
- --muted:#777e8e;
- --border:#e4e6ed;
- --accent:#6558e8;
-}
-[data-theme="dark"]{
- --bg:#10131a;
- --card:#191e28;
- --text:#f3f5fb;
- --muted:#a7afbf;
- --border:#303746;
+  --bg:#0b1220;
+  --panel:#131e30;
+  --panel2:#1b2940;
+  --text:#f4f7fb;
+  --muted:#9aa9bd;
+  --blue:#3987ff;
+  --border:#28364c;
+  --danger:#ff5263;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);
- color:var(--text);
- font-family:Arial,sans-serif;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 header{
- height:68px;background:var(--card);
- border-bottom:1px solid var(--border);
- display:flex;align-items:center;
- gap:15px;padding:0 20px;
- position:sticky;top:0;z-index:20;
+  height:65px;display:flex;align-items:center;gap:15px;
+  padding:0 4%;background:#101a2b;border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:20;
 }
-.logo{font-size:20px;font-weight:bold;white-space:nowrap}
-.search{flex:1;max-width:600px;margin:auto}
+.logo{font-size:23px;font-weight:800;white-space:nowrap}
+.logo span{color:var(--blue)}
+.search{flex:1;display:flex;max-width:600px;margin:auto}
 .search input{
- width:100%;padding:11px 17px;
- border-radius:25px;border:1px solid var(--border);
- background:var(--bg);color:var(--text);
+  width:100%;padding:12px 15px;border-radius:9px 0 0 9px;
+  border:1px solid var(--border);background:#0b1423;color:white;outline:none;
 }
-.menu{position:relative}
-.menu-main{
- font-size:27px;background:none;
- border:0;color:var(--text);
- padding:5px 10px;
+.search button{
+  border:0;background:var(--blue);color:white;padding:0 18px;
+  border-radius:0 9px 9px 0;
+}
+.menu-wrap{position:relative}
+.menu-btn{
+  background:var(--panel2);border:1px solid var(--border);
+  color:white;border-radius:9px;padding:9px 13px;font-size:21px;
 }
 .dropdown{
- display:none;position:absolute;
- right:0;top:45px;width:190px;
- background:var(--card);
- border:1px solid var(--border);
- border-radius:12px;padding:8px;
- box-shadow:0 10px 35px #0002;
+  display:none;position:absolute;right:0;top:48px;width:180px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;box-shadow:0 12px 30px #0008;
 }
 .dropdown.show{display:block}
 .dropdown button{
- display:block;width:100%;
- border:0;background:transparent;
- color:var(--text);text-align:left;
- padding:12px;border-radius:7px;
+  display:block;width:100%;text-align:left;padding:13px;
+  border:0;background:transparent;color:white;
 }
-.dropdown button:hover{background:var(--bg)}
-main{max-width:1400px;margin:auto;padding:25px}
-h1{font-size:27px}
-.muted{color:var(--muted)}
-.tabs{
- display:flex;gap:8px;
- border-bottom:1px solid var(--border);
- margin:22px 0;
-}
+.dropdown button:hover{background:var(--panel2)}
+main{max-width:1400px;margin:auto;padding:22px 4%}
+.tabs{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
 .tab{
- border:0;background:none;
- color:var(--muted);
- padding:13px 18px;font-weight:bold;
+  border:1px solid var(--border);background:var(--panel);
+  color:var(--muted);padding:10px 20px;border-radius:25px;
 }
-.tab.active{
- color:var(--accent);
- border-bottom:3px solid var(--accent);
-}
+.tab.active{background:var(--blue);color:white;border-color:var(--blue)}
+.section-title{font-size:20px;margin:12px 0 18px}
 .grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
- gap:22px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:20px;
 }
-.item{cursor:pointer;min-width:0}
-.thumb{
- width:100%;aspect-ratio:16/9;
- border-radius:12px;overflow:hidden;
- background:#222;
+.item{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s;
 }
-.item.short .thumb{aspect-ratio:9/12}
-.item.photo .thumb{aspect-ratio:1}
-.thumb img{
- width:100%;height:100%;object-fit:cover;
- transition:.25s;
+.item:hover{transform:translateY(-3px);border-color:#477ec8}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#202d42}
+.thumb.short{aspect-ratio:9/16}
+.thumb.photo{aspect-ratio:1/1}
+.item-info{padding:12px}
+.item-info h3{font-size:15px;margin:0 0 7px;line-height:1.4}
+.item-info p{font-size:12px;color:var(--muted);margin:0}
+.empty{
+  padding:40px 15px;text-align:center;color:var(--muted);
+  background:var(--panel);border-radius:12px;
 }
-.item:hover img{transform:scale(1.04)}
-.item h3{font-size:15px;margin:9px 0 4px}
-.item p{font-size:12px;color:var(--muted)}
-.viewer{
- display:none;background:var(--card);
- border:1px solid var(--border);
- padding:16px;border-radius:14px;
- margin-bottom:25px;
-}
-.viewer.show{display:block}
-.viewer-head{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;
-}
-.media{
- background:#050505;border-radius:10px;
- overflow:hidden;display:grid;place-items:center;
- min-height:180px;
-}
-.media video,.media img,.media iframe{
- width:100%;max-height:70vh;
- object-fit:contain;border:0;
-}
-.media iframe{height:500px}
-.btn{
- border:0;background:var(--accent);
- color:white;padding:10px 15px;
- border-radius:8px;font-weight:bold;
-}
-.secondary{
- background:var(--bg);color:var(--text);
- border:1px solid var(--border);
-}
-.banner{
- border:1px dashed var(--border);
- background:var(--bg);
- border-radius:10px;
- margin-top:15px;overflow:hidden;
- min-height:90px;
-}
-.banner-label{
- font-size:10px;color:var(--muted);
- padding:6px;letter-spacing:1px;
-}
-.banner iframe{width:100%;height:120px;border:0}
-.admin{
- display:none;background:var(--card);
- border:1px solid var(--border);
- border-radius:14px;padding:20px;
- margin-bottom:25px;
-}
-.admin.show{display:block}
-.admin-top{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;
-}
-.form-grid{
- display:grid;grid-template-columns:1fr 1fr;
- gap:14px;margin-top:20px;
-}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.full{grid-column:1/-1}
-.field label{font-size:12px;color:var(--muted);font-weight:bold}
-.field input,.field select,.field textarea{
- width:100%;padding:11px;
- background:var(--bg);color:var(--text);
- border:1px solid var(--border);
- border-radius:8px;outline-color:var(--accent);
-}
-.field textarea{min-height:110px}
-.admin-row{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;
- padding:12px 0;border-top:1px solid var(--border);
-}
-.actions{display:flex;gap:6px}
 .modal-bg{
- display:none;position:fixed;inset:0;
- background:#000a;z-index:50;
- align-items:center;justify-content:center;
- padding:15px;
+  display:none;position:fixed;inset:0;background:#000c;
+  z-index:50;align-items:center;justify-content:center;padding:15px;
 }
 .modal-bg.show{display:flex}
 .modal{
- width:100%;max-width:400px;
- background:var(--card);
- border-radius:15px;padding:22px;
- box-shadow:0 20px 70px #0005;
+  background:var(--panel);border:1px solid var(--border);
+  width:100%;max-width:480px;border-radius:15px;padding:22px;
+  max-height:90vh;overflow:auto;
 }
-.modal input{
- width:100%;padding:12px;
- margin:7px 0 15px;
- border:1px solid var(--border);
- border-radius:8px;
- background:var(--bg);color:var(--text);
+.modal h2{margin:0 0 18px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px;border-radius:8px;
+  border:1px solid var(--border);background:#0b1423;color:white;
+  outline:none;
 }
-.modal h2{margin-top:0}
-.error{color:#e44;font-size:13px;min-height:20px}
-.note{
- padding:12px;background:var(--bg);
- color:var(--muted);font-size:12px;
- border-radius:8px;margin:15px 0;
+.field textarea{min-height:100px;resize:vertical}
+.btn{
+  border:0;background:var(--blue);color:white;
+  padding:11px 17px;border-radius:8px;font-weight:600;
 }
-.empty{
- grid-column:1/-1;padding:35px;
- text-align:center;color:var(--muted);
+.btn.secondary{background:var(--panel2);border:1px solid var(--border)}
+.btn.danger{background:var(--danger)}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.close{
+  float:right;background:transparent;border:0;color:white;font-size:23px;
 }
+.admin{
+  display:none;margin:25px 0;background:var(--panel);
+  border:1px solid var(--border);border-radius:14px;padding:18px;
+}
+.admin.show{display:block}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-list{margin-top:18px}
+.admin-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:11px 0;border-bottom:1px solid var(--border);
+}
+.admin-row small{color:var(--muted)}
+.viewer{
+  max-width:900px;width:100%;
+}
+.viewer-media{
+  width:100%;max-height:65vh;background:#000;border-radius:10px;
+  object-fit:contain;
+}
+.viewer-title{margin:13px 0}
+.sponsor{
+  background:#17263b;border:1px solid #30435d;
+  border-radius:10px;padding:13px;margin-top:13px;
+}
+.sponsor p{margin:0 0 9px;color:var(--muted);font-size:13px}
+.banner-slot{
+  margin-top:15px;min-height:90px;background:#111c2d;
+  border:1px dashed #3a4d68;border-radius:9px;padding:8px;
+  overflow:hidden;
+}
+.banner-slot iframe{width:100%;height:110px;border:0;background:transparent}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:12px}
+.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
 @media(max-width:600px){
- header{padding:0 10px;gap:7px}
- .logo{font-size:15px}
- main{padding:14px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
- .form-grid{grid-template-columns:1fr}
- .field.full{grid-column:auto}
- .media iframe{height:300px}
- .item h3{font-size:13px}
+  header{padding:0 12px;gap:9px;height:58px}
+  .logo{font-size:18px}
+  .search input{padding:10px 8px;min-width:0}
+  .search button{padding:0 12px}
+  main{padding:17px 13px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .item-info{padding:9px}
+  .item-info h3{font-size:13px}
 }
 </style>
 </head>
@@ -224,730 +162,531 @@ h1{font-size:27px}
 <body>
 
 <header>
- <div class="logo">▶ StreamSpace</div>
+  <div class="logo">Stream<span>Space</span></div>
 
- <form class="search" id="searchForm">
-  <input type="search" id="searchInput"
-  placeholder="Search videos, shorts and photos...">
- </form>
-
- <div class="menu">
-  <button class="menu-main" id="menuButton"
-  aria-label="Open menu">⋮</button>
-
-  <div class="dropdown" id="dropdown">
-   <button type="button" id="themeButton">🌙 Dark / Light Mode</button>
-   <button type="button" id="loginButton">👤 User / Login</button>
+  <div class="search">
+    <input id="searchInput" type="search" placeholder="Search videos, shorts, photos...">
+    <button type="button" onclick="searchContent()">Search</button>
   </div>
- </div>
+
+  <div class="menu-wrap">
+    <button class="menu-btn" id="menuButton" aria-label="Menu">⋮</button>
+    <div class="dropdown" id="dropdown">
+      <button type="button" onclick="openLogin()">Login</button>
+      <button type="button" onclick="showAbout()">About StreamSpace</button>
+    </div>
+  </div>
 </header>
 
 <main>
-
-<h1>Discover Something Good</h1>
-<p class="muted">Watch, explore and enjoy your favourite content.</p>
-
-<!-- MEDIA VIEWER -->
-<section class="viewer" id="viewer">
-
- <div class="viewer-head">
-  <h2 id="viewerTitle">Content</h2>
-  <button class="btn secondary" id="closeViewer">✕ Close</button>
- </div>
-
- <div class="media" id="media"></div>
-
- <div id="sponsorArea" style="margin-top:15px"></div>
-
- <div class="banner">
-  <div class="banner-label">ADVERTISEMENT</div>
-  <div id="bannerContent"></div>
- </div>
-
-</section>
-
-<!-- ADMIN PANEL -->
-<section class="admin" id="adminPanel">
-
- <div class="admin-top">
-  <div>
-   <h2>Admin Dashboard</h2>
-   <p class="muted">Manage your media content</p>
-  </div>
-  <button class="btn" id="logoutButton">Logout</button>
- </div>
-
- <div class="note">
-  Admin editing is stored in this browser only.
-  Client-side login is not secure for a public website.
-  Banner HTML is sandboxed for additional isolation.
- </div>
-
- <form id="contentForm">
-
-  <input type="hidden" id="editId">
-
-  <div class="form-grid">
-
-   <div class="field">
-    <label>CONTENT CATEGORY</label>
-    <select id="category">
-     <option value="video">Videos</option>
-     <option value="short">Short Videos</option>
-     <option value="photo">Photos</option>
-    </select>
-   </div>
-
-   <div class="field">
-    <label>CONTENT TITLE</label>
-    <input id="title" required placeholder="Enter title">
-   </div>
-
-   <div class="field">
-    <label>THUMBNAIL URL</label>
-    <input id="thumbnail" type="url"
-    placeholder="https://example.com/image.jpg">
-   </div>
-
-   <div class="field">
-    <label>MEDIA URL</label>
-    <input id="mediaUrl" type="url" required
-    placeholder="MP4 / Image / Embed URL">
-   </div>
-
-   <div class="field full">
-    <label>DIRECT LINK URL</label>
-    <input id="directLink" type="url"
-    placeholder="https://example.com">
-   </div>
-
-   <div class="field full">
-    <label>BANNER AD HTML CODE</label>
-    <textarea id="bannerCode"
-    placeholder="Paste banner HTML code here..."></textarea>
-   </div>
-
+  <div class="tabs">
+    <button class="tab active" data-category="videos">Videos</button>
+    <button class="tab" data-category="shorts">Short Videos</button>
+    <button class="tab" data-category="photos">Photos</button>
   </div>
 
-  <br>
+  <h2 class="section-title" id="sectionTitle">Explore Videos</h2>
+  <div class="grid" id="contentGrid"></div>
 
-  <button class="btn" type="submit" id="saveButton">
-   + Publish Content
-  </button>
+  <section class="admin" id="adminPanel">
+    <div class="admin-top">
+      <div>
+        <h2 style="margin:0">Admin Dashboard</h2>
+        <small style="color:var(--muted)">Manage your StreamSpace content</small>
+      </div>
+      <button class="btn danger" onclick="logout()">Logout</button>
+    </div>
 
-  <button class="btn secondary" type="button"
-  id="cancelEdit" hidden>Cancel Edit</button>
+    <hr style="border-color:var(--border);margin:18px 0">
 
- </form>
+    <h3 id="formHeading">Add New Content</h3>
 
- <hr style="border-color:var(--border);margin:25px 0">
+    <form id="contentForm">
+      <input type="hidden" id="editId">
 
- <h3>Published Content</h3>
- <div id="adminList"></div>
+      <div class="field">
+        <label>Content Category</label>
+        <select id="category" required>
+          <option value="videos">Video</option>
+          <option value="shorts">Short Video</option>
+          <option value="photos">Photo</option>
+        </select>
+      </div>
 
-</section>
+      <div class="field">
+        <label>Content Title</label>
+        <input id="contentTitle" required placeholder="Enter title">
+      </div>
 
-<!-- CATEGORY TABS -->
-<nav class="tabs">
- <button class="tab active" data-tab="video">Videos</button>
- <button class="tab" data-tab="short">Short Videos</button>
- <button class="tab" data-tab="photo">Photos</button>
-</nav>
+      <div class="field">
+        <label>Thumbnail / Photo URL</label>
+        <input id="thumbnailUrl" type="url" required placeholder="https://example.com/image.jpg">
+      </div>
 
-<section class="grid" id="contentGrid"></section>
+      <div class="field">
+        <label>Media URL (video or photo)</label>
+        <input id="mediaUrl" type="url" placeholder="https://example.com/video.mp4">
+      </div>
 
+      <div class="field">
+        <label>Optional Sponsor Link</label>
+        <input id="directLink" type="url" placeholder="https://example.com">
+      </div>
+
+      <div class="field">
+        <label>Banner Ad HTML (optional)</label>
+        <textarea id="bannerCode" placeholder="Paste your banner HTML code here"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" type="submit" id="saveButton">Add Content</button>
+        <button class="btn secondary" type="button" onclick="resetForm()">Clear Form</button>
+      </div>
+    </form>
+
+    <div class="admin-list">
+      <h3>Manage Content</h3>
+      <div id="adminContentList"></div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  StreamSpace · Explore videos, short videos and photos.
+</footer>
 
 <!-- LOGIN MODAL -->
 <div class="modal-bg" id="loginModal">
+  <div class="modal">
+    <button class="close" onclick="closeModal('loginModal')">×</button>
+    <h2>Admin Login</h2>
+    <form id="loginForm">
+      <div class="field">
+        <label>Username</label>
+        <input id="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+      </div>
+      <p id="loginError" style="color:#ff6877;font-size:13px"></p>
+      <button class="btn" type="submit" style="width:100%">Login to Dashboard</button>
+    </form>
+  </div>
+</div>
 
- <div class="modal">
-
-  <h2>Admin Login</h2>
-  <p class="muted">Enter your admin credentials.</p>
-
-  <form id="loginForm">
-
-   <label>Username</label>
-   <input id="username" autocomplete="username"
-   placeholder="Enter username" required>
-
-   <label>Password</label>
-   <input id="password" type="password"
-   autocomplete="current-password"
-   placeholder="Enter password" required>
-
-   <div class="error" id="loginError"></div>
-
-   <button class="btn" type="submit">Login</button>
-
-   <button class="btn secondary" type="button"
-   id="cancelLogin">Cancel</button>
-
-  </form>
-
- </div>
+<!-- MEDIA VIEWER -->
+<div class="modal-bg" id="viewerModal">
+  <div class="modal viewer">
+    <button class="close" onclick="closeModal('viewerModal')">×</button>
+    <div id="viewerContent"></div>
+  </div>
 </div>
 
 <script>
-"use strict";
+/* =========================================
+   ADMIN LOGIN
+   ========================================= */
 
-/* =================================
-   ADMIN LOGIN SETTINGS
-   নিজের credentials এখানে বসাবে।
-   ================================= */
+const ADMIN_USERNAME = "anik077";
+const ADMIN_PASSWORD = "@@112233";
 
-const ADMIN_USERNAME = "YOUR_USERNAME";
-const ADMIN_PASSWORD = "YOUR_PASSWORD";
+let loggedIn = false;
+let currentCategory = "videos";
+let searchTerm = "";
 
-/* ================================= */
-
-const STORAGE_KEY = "streamspace_v2";
+/* =========================================
+   DEFAULT CONTENT
+   ========================================= */
 
 const demoContent = [
- {
-  id:"demo1",
-  category:"video",
-  title:"Beautiful Nature",
-  thumbnail:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=900",
-  media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-  direct:"",
-  banner:""
- },
- {
-  id:"demo2",
-  category:"video",
-  title:"Peaceful Morning",
-  thumbnail:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=900",
-  media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-  direct:"",
-  banner:""
- },
- {
-  id:"demo3",
-  category:"short",
-  title:"Golden Hour",
-  thumbnail:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700",
-  media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-  direct:"",
-  banner:""
- },
- {
-  id:"demo4",
-  category:"short",
-  title:"Beautiful Landscape",
-  thumbnail:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700",
-  media:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-  direct:"",
-  banner:""
- },
- {
-  id:"demo5",
-  category:"photo",
-  title:"Mountain View",
-  thumbnail:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=900",
-  media:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600",
-  direct:"",
-  banner:""
- },
- {
-  id:"demo6",
-  category:"photo",
-  title:"Modern Architecture",
-  thumbnail:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=900",
-  media:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1600",
-  direct:"",
-  banner:""
- }
+  {
+    id:"demo1",
+    category:"videos",
+    title:"Welcome to StreamSpace",
+    thumbnail:"https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=900",
+    media:"",
+    direct:"",
+    banner:""
+  },
+  {
+    id:"demo2",
+    category:"shorts",
+    title:"Short Video Example",
+    thumbnail:"https://images.unsplash.com/photo-1536240478700-b869070f9279?w=600",
+    media:"",
+    direct:"",
+    banner:""
+  },
+  {
+    id:"demo3",
+    category:"photos",
+    title:"Beautiful Nature Photography",
+    thumbnail:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900",
+    media:"",
+    direct:"",
+    banner:""
+  }
 ];
 
-const $ = id => document.getElementById(id);
+let content = loadContent();
 
-let content = readContent();
-let currentTab = "video";
-let loggedIn = false;
-let currentItem = null;
-
-function readContent(){
- try{
-  const saved = localStorage.getItem(STORAGE_KEY);
-  return saved ? JSON.parse(saved) : demoContent.slice();
- }catch(e){
-  return demoContent.slice();
- }
+function loadContent(){
+  try{
+    const saved = localStorage.getItem("streamspace_content");
+    return saved ? JSON.parse(saved) : demoContent;
+  }catch(error){
+    return demoContent;
+  }
 }
 
 function saveContent(){
- try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(content));
- }catch(e){
-  alert("Storage error. Please check browser storage.");
- }
+  localStorage.setItem("streamspace_content",JSON.stringify(content));
 }
 
-function safeUrl(value){
- try{
-  const url = new URL(value,location.href);
-  return ["http:","https:"].includes(url.protocol)
-  ? url.href : "";
- }catch(e){
-  return "";
- }
-}
+/* =========================================
+   MENU AND LOGIN
+   ========================================= */
 
-function escapeHTML(value){
- return String(value || "").replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[char]);
-}
+const menuButton = document.getElementById("menuButton");
+const dropdown = document.getElementById("dropdown");
 
-/* MENU */
-
-$("menuButton").addEventListener("click",function(event){
- event.stopPropagation();
- $("dropdown").classList.toggle("show");
+menuButton.addEventListener("click",function(){
+  dropdown.classList.toggle("show");
 });
 
 document.addEventListener("click",function(event){
- if(!event.target.closest(".menu")){
-  $("dropdown").classList.remove("show");
- }
+  if(!event.target.closest(".menu-wrap")){
+    dropdown.classList.remove("show");
+  }
 });
 
-$("themeButton").addEventListener("click",function(){
- const dark = document.documentElement.dataset.theme !== "dark";
- document.documentElement.dataset.theme = dark ? "dark":"light";
- localStorage.setItem("streamspace_theme",dark?"dark":"light");
- $("dropdown").classList.remove("show");
+function openLogin(){
+  dropdown.classList.remove("show");
+
+  if(loggedIn){
+    document.getElementById("adminPanel").classList.add("show");
+    document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
+    renderAdmin();
+  }else{
+    document.getElementById("loginError").textContent="";
+    document.getElementById("loginModal").classList.add("show");
+  }
+}
+
+document.getElementById("loginForm").addEventListener("submit",function(event){
+  event.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(username === ADMIN_USERNAME && password === ADMIN_PASSWORD){
+    loggedIn = true;
+    closeModal("loginModal");
+    document.getElementById("loginForm").reset();
+    document.getElementById("adminPanel").classList.add("show");
+    renderAdmin();
+    document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
+  }else{
+    document.getElementById("loginError").textContent =
+      "Incorrect username or password. Please try again.";
+  }
 });
 
-/* LOGIN */
+function logout(){
+  loggedIn = false;
+  document.getElementById("adminPanel").classList.remove("show");
+  resetForm();
+}
 
-$("loginButton").addEventListener("click",function(){
- $("dropdown").classList.remove("show");
- $("loginModal").classList.add("show");
- $("loginError").textContent = "";
- $("username").value = "";
- $("password").value = "";
- $("username").focus();
-});
+function closeModal(id){
+  document.getElementById(id).classList.remove("show");
 
-$("cancelLogin").addEventListener("click",function(){
- $("loginModal").classList.remove("show");
-});
+  const viewerContent = document.getElementById("viewerContent");
+  if(id === "viewerModal"){
+    viewerContent.innerHTML="";
+  }
+}
 
-$("loginForm").addEventListener("submit",function(event){
- event.preventDefault();
+function showAbout(){
+  dropdown.classList.remove("show");
+  alert("StreamSpace is a platform to explore videos, short videos and photos.");
+}
 
- const username = $("username").value;
- const password = $("password").value;
+/* =========================================
+   CATEGORY TABS
+   ========================================= */
 
- if(username === ADMIN_USERNAME &&
-    password === ADMIN_PASSWORD){
-
-  loggedIn = true;
-
-  $("loginModal").classList.remove("show");
-  $("adminPanel").classList.add("show");
-
-  renderAdmin();
-
-  $("adminPanel").scrollIntoView({
-   behavior:"smooth",
-   block:"start"
+document.querySelectorAll(".tab").forEach(tab=>{
+  tab.addEventListener("click",function(){
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    this.classList.add("active");
+    currentCategory = this.dataset.category;
+    searchTerm = "";
+    document.getElementById("searchInput").value="";
+    renderContent();
   });
-
- }else{
-  $("loginError").textContent =
-   "Incorrect username or password!";
- }
 });
 
-$("logoutButton").addEventListener("click",function(){
- loggedIn = false;
- $("adminPanel").classList.remove("show");
- resetForm();
-});
+/* =========================================
+   CONTENT RENDERING
+   ========================================= */
 
-/* CONTENT RENDER */
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,function(char){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[char];
+  });
+}
+
+function safeUrl(value){
+  try{
+    const url = new URL(value,window.location.href);
+    return ["http:","https:"].includes(url.protocol) ? url.href : "";
+  }catch(error){
+    return "";
+  }
+}
 
 function renderContent(){
-
- const query = $("searchInput").value
- .trim().toLowerCase();
-
- const filtered = content.filter(item =>
-  item.category === currentTab &&
-  item.title.toLowerCase().includes(query)
- );
-
- if(!filtered.length){
-  $("contentGrid").innerHTML =
-   '<div class="empty">No content available.</div>';
- }else{
-
-  $("contentGrid").innerHTML = filtered.map(item=>`
-   <article class="item ${item.category}"
-   data-id="${escapeHTML(item.id)}"
-   tabindex="0" role="button">
-
-    <div class="thumb">
-     <img loading="lazy"
-     src="${escapeHTML(safeUrl(item.thumbnail)||safeUrl(item.media))}"
-     alt="">
-    </div>
-
-    <h3>${escapeHTML(item.title)}</h3>
-
-    <p>StreamSpace Media</p>
-
-   </article>
-  `).join("");
- }
-
- document.querySelectorAll(".tab").forEach(button=>{
-  button.classList.toggle(
-   "active",
-   button.dataset.tab === currentTab
-  );
- });
-
- renderAdmin();
-}
-
-/* VIEW CONTENT */
-
-function openContent(item){
-
- currentItem = item;
-
- $("viewerTitle").textContent = item.title;
-
- const media = $("media");
- media.replaceChildren();
-
- const url = safeUrl(item.media);
-
- if(!url){
-  alert("Invalid media URL.");
-  return;
- }
-
- if(item.category === "photo"){
-
-  const image = document.createElement("img");
-  image.src = url;
-  image.alt = item.title;
-  media.appendChild(image);
-
- }else if(/\.(mp4|webm|ogg)(\?|#|$)/i.test(url)){
-
-  const video = document.createElement("video");
-
-  video.src = url;
-  video.controls = true;
-  video.autoplay = true;
-  video.playsInline = true;
-
-  media.appendChild(video);
-
-  video.play().catch(()=>{});
-
- }else{
-
-  const iframe = document.createElement("iframe");
-
-  iframe.src = url;
-  iframe.title = item.title;
-  iframe.allow = "autoplay; fullscreen";
-  iframe.allowFullscreen = true;
-
-  media.appendChild(iframe);
- }
-
- /* DIRECT SPONSOR LINK */
-
- $("sponsorArea").replaceChildren();
-
- if(safeUrl(item.direct)){
-
-  const link = document.createElement("a");
-
-  link.href = safeUrl(item.direct);
-  link.target = "_blank";
-  link.rel = "noopener noreferrer sponsored";
-  link.className = "btn";
-  link.textContent = "Visit Sponsor";
-
-  $("sponsorArea").appendChild(link);
- }
-
- /* BANNER AD */
-
- $("bannerContent").replaceChildren();
-
- if(item.banner && item.banner.trim()){
-
-  const frame = document.createElement("iframe");
-
-  frame.title = "Advertisement";
-  frame.setAttribute("sandbox","allow-scripts allow-forms");
-  frame.referrerPolicy = "no-referrer";
-
-  frame.srcdoc =
-   '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
-   '</head><body style="margin:0">' +
-   item.banner +
-   '</body></html>';
-
-  $("bannerContent").appendChild(frame);
-
- }else{
-
-  $("bannerContent").innerHTML =
-   '<div style="padding:25px;text-align:center;color:var(--muted)">Banner Advertisement Space</div>';
- }
-
- $("viewer").classList.add("show");
-
- $("viewer").scrollIntoView({
-  behavior:"smooth",
-  block:"start"
- });
-}
-
-function closeViewer(){
-
- const video = $("media").querySelector("video");
-
- if(video){
-  video.pause();
-  video.removeAttribute("src");
-  video.load();
- }
-
- $("media").replaceChildren();
- $("viewer").classList.remove("show");
-
- currentItem = null;
-}
-
-$("closeViewer").addEventListener("click",closeViewer);
-
-/* CARD CLICK */
-
-$("contentGrid").addEventListener("click",function(event){
-
- const card = event.target.closest(".item");
-
- if(!card)return;
-
- const item = content.find(x=>x.id===card.dataset.id);
-
- if(item)openContent(item);
-});
-
-$("contentGrid").addEventListener("keydown",function(event){
-
- if(event.key!=="Enter" && event.key!==" ")return;
-
- const card = event.target.closest(".item");
-
- if(!card)return;
-
- event.preventDefault();
-
- const item = content.find(x=>x.id===card.dataset.id);
-
- if(item)openContent(item);
-});
-
-/* CATEGORY */
-
-document.querySelectorAll(".tab").forEach(button=>{
-
- button.addEventListener("click",function(){
-
-  currentTab = button.dataset.tab;
-
-  renderContent();
- });
-});
-
-/* SEARCH */
-
-$("searchForm").addEventListener("submit",function(event){
- event.preventDefault();
- renderContent();
-});
-
-$("searchInput").addEventListener("input",renderContent);
-
-/* ADMIN LIST */
-
-function renderAdmin(){
-
- if(!loggedIn)return;
-
- $("adminList").innerHTML = content.map(item=>`
-
-  <div class="admin-row">
-
-   <div>
-    <b>${escapeHTML(item.title)}</b>
-    <br>
-    <small class="muted">${escapeHTML(item.category)}</small>
-   </div>
-
-   <div class="actions">
-
-    <button class="btn secondary"
-    data-edit="${escapeHTML(item.id)}">Edit</button>
-
-    <button class="btn secondary"
-    data-delete="${escapeHTML(item.id)}">Delete</button>
-
-   </div>
-
-  </div>
-
- `).join("") || "<p>No content found.</p>";
-}
-
-/* PUBLISH */
-
-$("contentForm").addEventListener("submit",function(event){
-
- event.preventDefault();
-
- if(!loggedIn)return;
-
- const title = $("title").value.trim();
- const media = safeUrl($("mediaUrl").value);
-
- if(!title || !media){
-  alert("Please enter valid title and media URL.");
-  return;
- }
-
- const id = $("editId").value ||
-  "post_"+Date.now();
-
- const item = {
-
-  id:id,
-
-  category:$("category").value,
-
-  title:title,
-
-  thumbnail:safeUrl($("thumbnail").value)||media,
-
-  media:media,
-
-  direct:safeUrl($("directLink").value),
-
-  banner:$("bannerCode").value
-
- };
-
- const index = content.findIndex(x=>x.id===id);
-
- if(index >= 0){
-  content[index] = item;
- }else{
-  content.unshift(item);
- }
-
- saveContent();
-
- currentTab = item.category;
-
- resetForm();
-
- renderContent();
-
- alert("Content published successfully!");
-});
-
-/* EDIT AND DELETE */
-
-$("adminList").addEventListener("click",function(event){
-
- if(!loggedIn)return;
-
- const edit = event.target.dataset.edit;
- const remove = event.target.dataset.delete;
-
- if(edit){
-
-  const item = content.find(x=>x.id===edit);
-
-  if(!item)return;
-
-  $("editId").value = item.id;
-  $("category").value = item.category;
-  $("title").value = item.title;
-  $("thumbnail").value = item.thumbnail;
-  $("mediaUrl").value = item.media;
-  $("directLink").value = item.direct || "";
-  $("bannerCode").value = item.banner || "";
-
-  $("saveButton").textContent = "Save Changes";
-
-  $("cancelEdit").hidden = false;
-
-  $("contentForm").scrollIntoView({
-   behavior:"smooth"
+  const grid = document.getElementById("contentGrid");
+  const titles = {
+    videos:"Explore Videos",
+    shorts:"Explore Short Videos",
+    photos:"Explore Photos"
+  };
+
+  document.getElementById("sectionTitle").textContent = titles[currentCategory];
+
+  const filtered = content.filter(item=>{
+    const matchesCategory = item.category === currentCategory;
+    const matchesSearch = (item.title || "").toLowerCase().includes(searchTerm);
+    return matchesCategory && matchesSearch;
   });
- }
 
- if(remove){
-
-  if(!confirm("Are you sure you want to delete this content?"))return;
-
-  content = content.filter(x=>x.id!==remove);
-
-  saveContent();
-
-  if(currentItem && currentItem.id===remove){
-   closeViewer();
+  if(!filtered.length){
+    grid.innerHTML = '<div class="empty">No content found in this category.</div>';
+    return;
   }
 
-  renderContent();
- }
-});
+  grid.innerHTML = filtered.map(item=>{
+    const thumb = safeUrl(item.thumbnail);
+    const shape = item.category === "shorts" ? "short" :
+                  item.category === "photos" ? "photo" : "";
 
-/* RESET */
-
-function resetForm(){
-
- $("contentForm").reset();
-
- $("editId").value = "";
-
- $("saveButton").textContent = "+ Publish Content";
-
- $("cancelEdit").hidden = true;
+    return `
+      <article class="item" onclick="openContent('${escapeHTML(item.id)}')">
+        <img class="thumb ${shape}" src="${escapeHTML(thumb)}"
+          alt="${escapeHTML(item.title)}"
+          onerror="this.style.opacity='.25'">
+        <div class="item-info">
+          <h3>${escapeHTML(item.title)}</h3>
+          <p>${item.category === "videos" ? "Video" :
+                item.category === "shorts" ? "Short Video" : "Photo"}</p>
+        </div>
+      </article>
+    `;
+  }).join("");
 }
 
-$("cancelEdit").addEventListener("click",resetForm);
+function searchContent(){
+  searchTerm = document.getElementById("searchInput").value.trim().toLowerCase();
+  renderContent();
+}
 
-/* INITIALIZATION */
+document.getElementById("searchInput").addEventListener("keydown",function(event){
+  if(event.key === "Enter") searchContent();
+});
 
-try{
- const savedTheme = localStorage.getItem("streamspace_theme");
- if(savedTheme){
-  document.documentElement.dataset.theme = savedTheme;
- }
-}catch(e){}
+/* =========================================
+   OPEN MEDIA
+   ========================================= */
+
+function openContent(id){
+  const item = content.find(x=>String(x.id) === String(id));
+  if(!item) return;
+
+  const viewer = document.getElementById("viewerContent");
+  const mediaUrl = safeUrl(item.media);
+  const sponsorUrl = safeUrl(item.direct);
+  const banner = item.banner || "";
+
+  let mediaHTML = "";
+
+  if(item.category === "photos"){
+    const imageUrl = mediaUrl || safeUrl(item.thumbnail);
+    mediaHTML = imageUrl
+      ? `<img class="viewer-media" src="${escapeHTML(imageUrl)}" alt="${escapeHTML(item.title)}">`
+      : `<p>Photo URL is not available.</p>`;
+  }else if(mediaUrl){
+    const isVideoFile = /\.(mp4|webm|ogg)(\?.*)?$/i.test(mediaUrl);
+
+    mediaHTML = isVideoFile
+      ? `<video class="viewer-media" controls playsinline preload="metadata">
+           <source src="${escapeHTML(mediaUrl)}">
+           Your browser does not support this video.
+         </video>`
+      : `<div class="viewer-media" style="height:55vh">
+           <iframe src="${escapeHTML(mediaUrl)}"
+             style="width:100%;height:100%;border:0"
+             allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+             allowfullscreen></iframe>
+         </div>`;
+  }else{
+    mediaHTML = `<div class="empty">Media URL has not been added by the administrator yet.</div>`;
+  }
+
+  let sponsorHTML = "";
+  if(sponsorUrl){
+    sponsorHTML = `
+      <div class="sponsor">
+        <p>Sponsored link</p>
+        <a class="btn" href="${escapeHTML(sponsorUrl)}"
+          target="_blank" rel="noopener noreferrer">
+          Visit Sponsor
+        </a>
+      </div>`;
+  }
+
+  let bannerHTML = "";
+  if(banner.trim()){
+    bannerHTML = `
+      <div class="banner-slot">
+        <iframe title="Advertisement"
+          sandbox="allow-scripts allow-forms"
+          referrerpolicy="no-referrer"
+          srcdoc="${escapeHTML(banner)}"></iframe>
+      </div>`;
+  }
+
+  viewer.innerHTML = `
+    ${mediaHTML}
+    <h2 class="viewer-title">${escapeHTML(item.title)}</h2>
+    ${sponsorHTML}
+    ${bannerHTML}
+  `;
+
+  document.getElementById("viewerModal").classList.add("show");
+}
+
+/* =========================================
+   ADMIN: ADD / EDIT / DELETE
+   ========================================= */
+
+document.getElementById("contentForm").addEventListener("submit",function(event){
+  event.preventDefault();
+
+  if(!loggedIn){
+    alert("Please login first.");
+    return;
+  }
+
+  const editId = document.getElementById("editId").value;
+
+  const item = {
+    id:editId || ("item_" + Date.now()),
+    category:document.getElementById("category").value,
+    title:document.getElementById("contentTitle").value.trim(),
+    thumbnail:document.getElementById("thumbnailUrl").value.trim(),
+    media:document.getElementById("mediaUrl").value.trim(),
+    direct:document.getElementById("directLink").value.trim(),
+    banner:document.getElementById("bannerCode").value
+  };
+
+  if(!item.title || !item.thumbnail){
+    alert("Please enter a title and thumbnail URL.");
+    return;
+  }
+
+  if(editId){
+    const index = content.findIndex(x=>String(x.id) === String(editId));
+    if(index !== -1) content[index] = item;
+  }else{
+    content.unshift(item);
+  }
+
+  saveContent();
+  resetForm();
+  renderContent();
+  renderAdmin();
+  alert(editId ? "Content updated successfully." : "Content added successfully.");
+});
+
+function renderAdmin(){
+  if(!loggedIn) return;
+
+  const list = document.getElementById("adminContentList");
+
+  if(!content.length){
+    list.innerHTML = "<p>No content added yet.</p>";
+    return;
+  }
+
+  list.innerHTML = content.map(item=>`
+    <div class="admin-row">
+      <div>
+        <strong>${escapeHTML(item.title)}</strong><br>
+        <small>${escapeHTML(item.category)}</small>
+      </div>
+      <div class="btn-row" style="margin:0">
+        <button class="btn secondary" onclick="editContent('${escapeHTML(item.id)}')">Edit</button>
+        <button class="btn danger" onclick="deleteContent('${escapeHTML(item.id)}')">Delete</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function editContent(id){
+  if(!loggedIn) return;
+
+  const item = content.find(x=>String(x.id) === String(id));
+  if(!item) return;
+
+  document.getElementById("editId").value = item.id;
+  document.getElementById("category").value = item.category;
+  document.getElementById("contentTitle").value = item.title;
+  document.getElementById("thumbnailUrl").value = item.thumbnail;
+  document.getElementById("mediaUrl").value = item.media || "";
+  document.getElementById("directLink").value = item.direct || "";
+  document.getElementById("bannerCode").value = item.banner || "";
+
+  document.getElementById("formHeading").textContent = "Edit Content";
+  document.getElementById("saveButton").textContent = "Update Content";
+
+  document.getElementById("contentForm").scrollIntoView({behavior:"smooth"});
+}
+
+function deleteContent(id){
+  if(!loggedIn) return;
+
+  const item = content.find(x=>String(x.id) === String(id));
+  if(!item) return;
+
+  if(!confirm('Delete "' + item.title + '"?')) return;
+
+  content = content.filter(x=>String(x.id) !== String(id));
+  saveContent();
+  renderContent();
+  renderAdmin();
+}
+
+function resetForm(){
+  document.getElementById("contentForm").reset();
+  document.getElementById("editId").value = "";
+  document.getElementById("formHeading").textContent = "Add New Content";
+  document.getElementById("saveButton").textContent = "Add Content";
+}
+
+/* =========================================
+   INITIALIZE
+   ========================================= */
 
 renderContent();
-
 </script>
 </body>
 </html>
